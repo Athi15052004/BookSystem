@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Issue / Return Books - Library Management System{% endblock %}
+{% block page_title %}Issue &amp; Return Books{% endblock %}
+
+{% block content %}
+<div class="row g-3">
+    <div class="col-lg-4">
+        <div class="card form-card">
+            <div class="card-header">
+                <i class="fa-solid fa-right-left"></i> Issue a Book
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'issue_book' %}" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Student</label>
+                        {{ form.student }}
+                        {{ form.student.errors }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Book</label>
+                        {{ form.book }}
+                        {{ form.book.errors }}
+                        <small class="text-muted">Only books with available copies can be issued.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100"><i class="fa-solid fa-hand-holding-hand"></i> Issue Book</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="fa-solid fa-list"></i> Currently Issued Books</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Student</th>
+                                <th>Issue Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for borrow in page_obj %}
+                            <tr>
+                                <td>{{ borrow.book.title }}</td>
+                                <td>{{ borrow.student.name }}</td>
+                                <td>{{ borrow.issue_date }}</td>
+                                <td>
+                                    {% if borrow.status == 'Issued' %}
+                                        {% if borrow.is_overdue %}
+                                            <span class="badge bg-danger">Overdue</span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">Issued</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="badge bg-success">Returned</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if borrow.status == 'Issued' %}
+                                        <a href="{% url 'return_book' borrow.pk %}" class="btn btn-sm btn-outline-success">
+                                            <i class="fa-solid fa-rotate-left"></i> Return
+                                        </a>
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr><td colspan="5" class="text-center text-muted py-4">No books currently issued.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% include 'includes/pagination.html' %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Outfit','Times New Roman';
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#0f766e,#0ea5e9,#2563eb);
+}
+
+.signup-container{
+    width:380px;
+    background:#fff;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.signup-container h1{
+    text-align:center;
+    color:#0f766e;
+    font-size:26px;
+    margin-bottom:20px;
+}
+
+.input-box{
+    width:100%;
+    height:35px;
+    padding:0 15px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:13px;
+}
+
+.input-box:focus{
+    outline:none;
+    border-color:#0ea5e9;
+    box-shadow:0 0 6px rgba(14,165,233,.3);
+}
+
+.btn{
+    height:35px;
+    background:#0891b2;
+    color:#fff;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+    width: 150px;
+    margin-left: 80px;
+}
+
+.btn:hover{
+    background:#0e7490;
+}
+
+.signup-container p{
+    margin-top:18px;
+    text-align:center;
+    font-size:14px;
+}
+
+.signup-container a{
+    color:#0891b2;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.signup-container a:hover{
+    text-decoration:underline;
+}
+
+.error{
+    color:red;
+    text-align:center;
+    margin-bottom:12px;
+    font-size:14px;
+}

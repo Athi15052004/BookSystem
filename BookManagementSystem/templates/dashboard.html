@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Library Management System{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-4 col-xl-2-4">
+        <div class="dash-card bg-primary">
+            <i class="fa-solid fa-books"></i>
+            <div>
+                <h3>{{ total_books }}</h3>
+                <p>Total Books</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4 col-xl-2-4">
+        <div class="dash-card bg-success">
+            <i class="fa-solid fa-book-bookmark"></i>
+            <div>
+                <h3>{{ available_books }}</h3>
+                <p>Available Books</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4 col-xl-2-4">
+        <div class="dash-card bg-warning">
+            <i class="fa-solid fa-book-open"></i>
+            <div>
+                <h3>{{ issued_books }}</h3>
+                <p>Issued Books</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4 col-xl-2-4">
+        <div class="dash-card bg-info">
+            <i class="fa-solid fa-rotate-left"></i>
+            <div>
+                <h3>{{ returned_books }}</h3>
+                <p>Returned Books</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4 col-xl-2-4">
+        <div class="dash-card bg-danger">
+            <i class="fa-solid fa-user-graduate"></i>
+            <div>
+                <h3>{{ total_students }}</h3>
+                <p>Total Students</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fa-solid fa-clock-rotate-left"></i> Recent Activities
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Student</th>
+                        <th>Issue Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for activity in recent_activities %}
+                    <tr>
+                        <td>{{ activity.book.title }}</td>
+                        <td>{{ activity.student.name }}</td>
+                        <td>{{ activity.issue_date }}</td>
+                        <td>{{ activity.return_date|default:"—" }}</td>
+                        <td>
+                            {% if activity.status == 'Issued' %}
+                                <span class="badge bg-warning text-dark">Issued</span>
+                            {% else %}
+                                <span class="badge bg-success">Returned</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center text-muted py-4">No activity yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

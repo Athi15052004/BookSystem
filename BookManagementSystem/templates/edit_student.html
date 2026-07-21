@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Edit Student - Library Management System{% endblock %}
+{% block page_title %}Edit Student{% endblock %}
+
+{% block content %}
+<div class="card form-card">
+    <div class="card-header">
+        <i class="fa-solid fa-user-pen"></i> Edit Student - {{ student.name }}
+    </div>
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    {{ form.name }}
+                    {{ form.name.errors }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Register Number</label>
+                    {{ form.register_number }}
+                    {{ form.register_number.errors }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Department</label>
+                    {{ form.department }}
+                    {{ form.department.errors }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Email</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Phone</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Update Student</button>
+                <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
